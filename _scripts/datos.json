@@ -1,0 +1,13 @@
+{
+  "sitio": "Dra. Karina Steckler · Abogada penalista",
+  "titulo_corto": "Dra. Karina Steckler",
+  "responsable": "la Dra. Karina Steckler, abogada penalista",
+  "domicilio": "Provincia de Buenos Aires, Argentina",
+  "email": "karina@steckler.com.ar",
+  "telefono": "+54 9 11 6465-1977",
+  "persona": "yo",
+  "formulario": true,
+  "btn": "btn-accent",
+  "theme_color": "#121212",
+  "css": {"fondo": "var(--ink)", "fondo_hero": "var(--ink-3)", "texto_hero": "var(--silver)", "acento": "var(--cobre)", "muted": "var(--muted)", "titulos": "var(--head)"}
+}

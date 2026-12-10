@@ -71,6 +71,16 @@
     els.forEach(function (el) { cio.observe(el); });
   })();
 
+
+  /* ---------- hero: mostrar todo recién cuando cargó la foto ---------- */
+  (function () {
+    var hero = document.querySelector(".hero"); if (!hero) return;
+    var srcs = ["img/karina-hero.jpg", "img/karina-figura.webp"], n = 0, done = false;
+    var go = function () { if (!done) { done = true; hero.classList.add("ok"); } };
+    srcs.forEach(function (s) { var i = new Image(); i.onload = i.onerror = function () { if (++n === srcs.length) go(); }; i.src = s; });
+    setTimeout(go, 3000);
+  })();
+
   /* ---------- flotante de WhatsApp: se oculta en contacto y footer ---------- */
   var fab = document.getElementById("waFloat");
   if (fab && "IntersectionObserver" in window) {
