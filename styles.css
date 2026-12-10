@@ -1046,3 +1046,16 @@ body.nav-open .hdr{z-index:60}
 .nf .wrap>div,.nf [class*="btn"]{justify-content:center}
 .nf .nf-num{display:block;color:var(--cobre)}
 .nf-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+
+/* velo por encima de la silueta (si no, la figura recortada queda sin oscurecer) */
+.hero-bg::after{display:block;content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,#121212 0%,rgba(18,18,18,.6) 10%,rgba(18,18,18,0) 26%),linear-gradient(180deg,rgba(15,15,15,.5) 0%,rgba(15,15,15,0) 16%)}
+@media (max-width:768px){
+  .hero-bg::after{background:linear-gradient(180deg,rgba(18,18,18,.55) 0%,rgba(18,18,18,.08) 20%,rgba(18,18,18,.55) 42%,rgba(18,18,18,.9) 58%,#121212 74%,#121212 100%)}
+  .hero-foto,.hero-figura{background-size:auto 72%;background-position:center top}
+}
+/* mobile: la cara (72,2 % del ancho de la foto) centrada en cualquier ancho de pantalla */
+@media (max-width:768px){
+  .hero-foto,.hero-figura{background-size:auto 100%;background-position:calc(50vw - 128.4svh) 0}
+  @supports not (height:1svh){.hero-foto,.hero-figura{background-position:calc(50vw - 128.4vh) 0}}
+}
