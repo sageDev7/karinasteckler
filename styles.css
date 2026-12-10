@@ -1059,3 +1059,14 @@ body.nav-open .hdr{z-index:60}
   .hero-foto,.hero-figura{background-size:auto 100%;background-position:calc(50vw - 128.4svh) 0}
   @supports not (height:1svh){.hero-foto,.hero-figura{background-position:calc(50vw - 128.4vh) 0}}
 }
+
+/* recorrido en tablet/celular: sin fondo detrás de los textos; tramos de línea solo entre etapas */
+@media (max-width:1024px){
+  .recorrido::before{display:none}
+  .recorrido li{padding-bottom:0}
+  .recorrido p{background:none;padding:0 .8rem}
+  .recorrido li:not(:last-child)::after{content:"";display:block;width:1px;height:2.6rem;margin:1rem auto .9rem;background:linear-gradient(180deg,rgba(208,122,66,.15),rgba(208,122,66,.6),rgba(208,122,66,.15));transform:scaleY(0);transform-origin:top;transition:transform .8s var(--ease)}
+  .recorrido.in li:not(:last-child)::after{transform:none}
+  .recorrido.in li:nth-child(1)::after{transition-delay:.4s}.recorrido.in li:nth-child(2)::after{transition-delay:.7s}.recorrido.in li:nth-child(3)::after{transition-delay:1s}.recorrido.in li:nth-child(4)::after{transition-delay:1.3s}
+}
+@media (prefers-reduced-motion:reduce){.recorrido li::after{transform:none!important}}
